@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 data.json + special_2027.json + app.css + app.js 注入模板，输出单文件 index.html。
+"""把 data.json + 扩展题库（special_2027.json / sim_2024.json）+ app.css + app.js 注入模板，输出单文件 index.html。
 
 用法：
     python3 src/make_special.py    # 只在改动期末专项时跑
@@ -19,11 +19,17 @@ def read(p):
 
 def main():
     data = json.loads(read(os.path.join(HERE, "data.json")))
-    sp_path = os.path.join(HERE, "special_2027.json")
-    if os.path.exists(sp_path):
-        sp = json.loads(read(sp_path))
-        data["types"].append(sp["type"])
-        data["items"].extend(sp["items"])
+    # 扩展题库：每份文件自带 type 与 items，items 里的题型序号必须等于当前 types 长度
+    for name in ("special_2027.json", "sim_2024.json"):
+        path = os.path.join(HERE, name)
+        if not os.path.exists(path):
+            continue
+        extra = json.loads(read(path))
+        idx = len(data["types"])
+        for it in extra["items"]:
+            assert it[0] == idx, "%s 的题型序号 %s 与 types 长度 %s 不符" % (name, it[0], idx)
+        data["types"].append(extra["type"])
+        data["items"].extend(extra["items"])
 
     css = read(os.path.join(HERE, "app.css"))
     js = read(os.path.join(HERE, "app.js"))

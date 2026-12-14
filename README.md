@@ -2,7 +2,7 @@
 
 **在线版：<https://calvin1-tech.github.io/yuwen-tiku/>**（手机可添加到主屏幕，断网可用）
 
-一个**单文件**的高考语文刷题站：2010–2022 年全国卷真题 272 题 + 2027 期末专项 30 题，全部带答案和解析。
+一个**单文件**的高考语文刷题站：2010–2022 年全国卷真题 272 题 + 2027 期末专项 30 题 + 2024 新课标仿真卷 19 题，全部带答案和解析。
 双击 `index.html` 就能用，不联网也行；部署到 GitHub Pages 后，手机上可以「添加到主屏幕」当 App 用。
 
 > 进度、笔记、作答都只存在你自己的浏览器里（localStorage），不上传、不登录。
@@ -45,10 +45,12 @@ git push -u origin main
 cd yuwen-tiku
 python3 src/build.py            # data.json + special_2027.json + app.css + app.js → index.html
 python3 src/make_special.py     # 只在改「期末专项」题目时跑，生成 src/special_2027.json
+python3 src/make_sim_2024.py    # 只在改「2024 仿真卷」题目时跑，生成 src/sim_2024.json
 ```
 
 - `src/data.json` — 272 道真题。结构：`{types:[...], items:[[题型序号, 年份, 卷别, 分值, 材料, [小题...], 答案, 解析], ...]}`
 - `src/special_2027.json` — 期末专项（默写 / 梦游天姥 / 促织 / 课外小说互文），由 `make_special.py` 生成
+- `src/sim_2024.json` — 2024 新课标卷·仿真卷（非真题），由 `make_sim_2024.py` 生成
 - `src/app.css` / `src/app.js` — 样式与逻辑；`src/index.template.html` — 外壳
 - 文本内约定：`\x01 … \x02` 表示原卷画线句（渲染为下划线），`\x03` 表示材料与题目的分界
 
@@ -58,7 +60,9 @@ python3 src/make_special.py     # 只在改「期末专项」题目时跑，生�
 
 - 真题：**[GAOKAO-Bench](https://github.com/OpenLMLab/GAOKAO-Bench)**（Apache-2.0），经清洗、合并、按题型归类，补充了答案与解析。
 - 期末专项 30 题：本仓库自编（默写、梦游天姥、促织、课外小说《空屋》互文），仅用于复习。
-- 已知缺口：没有 2023–2025 的题（上游已停止更新且无授权），没有地方卷，没有作文题，题目不是原始整卷顺序。
+- 2024 仿真卷 19 题：**仿真题，不是真题**。文言文语料出自《宋史·苏轼传》、古诗为杜甫《旅夜书怀》，均为公有领域；现代文材料（《方言退场之后》《渡口》）、语用题与作文题为自编，用于熟悉 2023 年后新课标卷的题型结构。
+- **关于 2023–2025 真题**：GitHub / HuggingFace 上的语文真题整理仓库（如 `Zaxaerith/GaokaoCHN`）均无开源许可证，不可并入；有许可证的同类项目只有数学（`deekur/gaokaomath`，CC-BY-4.0）与物理。所以本仓库不收录这三年真题，只用公版古籍与自编材料做仿真卷。
+- 已知缺口：没有地方卷；作文只有材料题，没有范文。
 
 ## 许可
 
