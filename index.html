@@ -288,6 +288,20 @@ table.tbl{width:100%; border-collapse:collapse; font-size:.82rem}
 @keyframes pulse{50%{opacity:.55}}
 .exam-bar .pos{font-size:.8rem; color:var(--text-3); font-variant-numeric:tabular-nums}
 
+@media (max-width:560px){
+  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .chip{flex:0 0 auto}
+  .navbtns{margin-left:0}
+  h1{font-size:1.08rem}
+  h1 small{display:none}
+  article.q{padding:13px 14px 12px; border-radius:12px}
+  .grades{margin-left:0; width:100%; justify-content:flex-start; margin-top:4px}
+  main{padding:2px 12px 110px}
+  .tools{padding:0 12px}
+  .summary{padding:0 12px}
+}
+
 /* ── 打印 ───────────────────────────────── */
 @media print{
   @page{margin:16mm 14mm}
@@ -609,8 +623,9 @@ function summaryHTML() {
   const done = ITEMS.filter(q => S.flags[q.id] && (S.flags[q.id].done || S.flags[q.id].seen)).length;
   const due = dueIds().length;
   const today = S.days[dayKey()] || 0;
+  const dueCue = due > 0 ? ' <button id="go-due" style="border:0;background:var(--accent-weak);color:var(--accent);border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:600;cursor:pointer">该复习了 →</button>' : '';
   return '<span><b>' + total + '</b> 题</span><span>已做 <b>' + done + '</b></span>' +
-    '<span>今日到期 <b>' + due + '</b></span><span>今天刷了 <b>' + today + '</b></span>';
+    '<span>今日到期 <b>' + due + '</b></span><span>今天刷了 <b>' + today + '</b></span>' + dueCue;
 }
 
 function syncChips() {
@@ -1164,6 +1179,9 @@ function init() {
 
   attachListEvents();
   attachKeys();
+  document.addEventListener('click', ev => {
+    if (ev.target.closest('#go-due')) { S.prefs.view = 'due'; save(); render(); }
+  });
   render();
 
   /* PWA */

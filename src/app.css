@@ -276,6 +276,20 @@ table.tbl{width:100%; border-collapse:collapse; font-size:.82rem}
 @keyframes pulse{50%{opacity:.55}}
 .exam-bar .pos{font-size:.8rem; color:var(--text-3); font-variant-numeric:tabular-nums}
 
+@media (max-width:560px){
+  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .chip{flex:0 0 auto}
+  .navbtns{margin-left:0}
+  h1{font-size:1.08rem}
+  h1 small{display:none}
+  article.q{padding:13px 14px 12px; border-radius:12px}
+  .grades{margin-left:0; width:100%; justify-content:flex-start; margin-top:4px}
+  main{padding:2px 12px 110px}
+  .tools{padding:0 12px}
+  .summary{padding:0 12px}
+}
+
 /* ── 打印 ───────────────────────────────── */
 @media print{
   @page{margin:16mm 14mm}

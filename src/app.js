@@ -255,8 +255,9 @@ function summaryHTML() {
   const done = ITEMS.filter(q => S.flags[q.id] && (S.flags[q.id].done || S.flags[q.id].seen)).length;
   const due = dueIds().length;
   const today = S.days[dayKey()] || 0;
+  const dueCue = due > 0 ? ' <button id="go-due" style="border:0;background:var(--accent-weak);color:var(--accent);border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:600;cursor:pointer">该复习了 →</button>' : '';
   return '<span><b>' + total + '</b> 题</span><span>已做 <b>' + done + '</b></span>' +
-    '<span>今日到期 <b>' + due + '</b></span><span>今天刷了 <b>' + today + '</b></span>';
+    '<span>今日到期 <b>' + due + '</b></span><span>今天刷了 <b>' + today + '</b></span>' + dueCue;
 }
 
 function syncChips() {
@@ -810,6 +811,9 @@ function init() {
 
   attachListEvents();
   attachKeys();
+  document.addEventListener('click', ev => {
+    if (ev.target.closest('#go-due')) { S.prefs.view = 'due'; save(); render(); }
+  });
   render();
 
   /* PWA */
