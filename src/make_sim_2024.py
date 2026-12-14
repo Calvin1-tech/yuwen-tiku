@@ -169,6 +169,35 @@ ITEMS.append(q(60, "有人说，值得做的事，往往是先做了，才觉得
  "评分看四件事：立意是否明确且能自圆其说；材料是否具体（一个真事胜过三个名言）；议论是否是叙事的结论而不是旁白；结尾是否停得住（不要喊口号）。60 分制下，45 分以上要求结构完整、有一处自己的观察。"
 ))
 
+# ── 按大题合并：同一段材料的若干小题并成一张卡片（与真题数据结构一致）──────
+def _total(material):
+    rules = [(INFO, 19), (FIC, 18), (WEN, 20), (POEM, 9),
+             ("补写出下列句子中的空缺部分。", 6),
+             ("老城改造不搞大拆大建", 3),
+             ("通过这次改造", 5),
+             ("有人说，值得做的事", 60)]
+    for key, score in rules:
+        if material.startswith(key[:12]):
+            return score
+    raise KeyError(material[:20])
+
+
+merged = []
+for it in ITEMS:
+    if merged and merged[-1][4] == it[4]:
+        merged[-1][5].extend(it[5])
+        merged[-1][6].append(it[6])
+        merged[-1][7].append(it[7])
+        continue
+    merged.append([it[0], it[1], it[2], "", it[4],
+                   [it[5][0]] if len(it[5]) == 1 else list(it[5]), [it[6]], [it[7]]])
+
+for it in merged:
+    it[3] = str(_total(it[4]))
+    it[6] = "\n".join("%d. %s" % (i + 1, a) for i, a in enumerate(it[6]))
+    it[7] = "\n".join("【%d 题详解】%s" % (i + 1, a) for i, a in enumerate(it[7]))
+ITEMS = merged
+
 out = os.path.join(HERE, "sim_2024.json")
 with open(out, "w", encoding="utf-8") as fh:
     json.dump({"type": {"key": "Sim_2024", "name": "2024 仿真卷 · 非真题", "hint": "新课标卷题型 / 公版古籍 + 自编材料", "short": "2024 仿真"},
