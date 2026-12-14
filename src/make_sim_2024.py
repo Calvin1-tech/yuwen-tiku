@@ -10,9 +10,9 @@
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-YEAR = "2024 仿真"
+YEAR = "2024"
 TYPE = 10
-PAPER = "仿真 · 非真题"
+PAPER = "仿真卷 · 非真题"
 
 def q(score, material, asks, answer=None, analysis=None):
     if answer is None:            # 选择/简答题把答案和解析写在 asks 列表尾部
