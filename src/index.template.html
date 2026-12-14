@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>语文刷题册 · 真题 + 间隔复习</title>
+<meta name="description" content="高考语文真题 2010–2022 + 期末专项，带答案、解析、SM-2 间隔复习、错题本、限时模考。打开即用，进度存在本地。">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a84ff'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='PingFang SC,sans-serif'%3E语%3C/text%3E%3C/svg%3E">
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>语文刷题册 <small id="subtitle">真题 + 间隔复习</small>
+      <button class="btn" id="btn-settings" type="button" style="margin-left:auto;padding:5px 9px;font-size:.78rem" aria-label="设置">⚙︎</button>
+    </h1>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+
+<div class="tools" id="tools">
+  <div class="filterbar" id="filterbar">
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="搜题干、材料、答案…" autocomplete="off" spellcheck="false" aria-label="搜索">
+    </label>
+    <select id="year" aria-label="年份"></select>
+    <div class="chips">
+      <button class="chip" id="chip-all" type="button" aria-pressed="true">全部</button>
+      <button class="chip" id="chip-undone" type="button" aria-pressed="false">只看没做过</button>
+      <button class="chip" id="chip-due" type="button" aria-pressed="false">今日复习</button>
+      <button class="chip" id="chip-wrong" type="button" aria-pressed="false">错题本</button>
+      <button class="chip" id="chip-star" type="button" aria-pressed="false">收藏</button>
+    </div>
+  </div>
+  <div class="navbtns">
+    <button class="btn" id="tab-practice" type="button">练习</button>
+    <button class="btn" id="tab-exam" type="button">限时模考</button>
+    <button class="btn" id="tab-stats" type="button">统计</button>
+  </div>
+</div>
+</div>
+
+<div class="summary" id="summary"></div>
+
+<main>
+  <div id="list"></div>
+  <div id="board" style="display:none"></div>
+</main>
+
+<div class="exam-bar" id="exam-bar">
+  <span class="pos" id="ex-pos">1 / 1</span>
+  <span class="clock" id="ex-clock">00:00</span>
+  <button class="btn primary" type="button" data-x="submit">交卷</button>
+  <button class="btn" type="button" data-x="quit">退出</button>
+</div>
+
+<script>window.DATA_YW=__DATA__;</script>
+<script>__JS__</script>
+</body>
+</html>

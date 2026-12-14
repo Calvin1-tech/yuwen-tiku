@@ -1,0 +1,13 @@
+语文刷题册
+Copyright 2026
+
+本产品包含来自 GAOKAO-Bench 的内容：
+
+    GAOKAO-Bench
+    https://github.com/OpenLMLab/GAOKAO-Bench
+    Licensed under the Apache License, Version 2.0
+
+其中 2010–2022 年全国卷语文试题（272 题）来源于上述项目，经清洗与结构化处理；
+答案与解析在原文基础上做了整理与补充。
+
+「期末专项」30 题（默写、梦游天姥吟留别、促织、课外小说《空屋》互文）为本项目自编。
