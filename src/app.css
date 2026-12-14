@@ -306,6 +306,7 @@ table.tbl{width:100%; border-collapse:collapse; font-size:.82rem}
   .yearhead{margin:12pt 0 6pt; break-after:avoid}
 }
 
+u.wavy{text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:var(--text-2)}
 /* ───────────────────────── 卷面（试卷排版）────────────────── */
 #list.paper{max-width:780px;margin:0 auto;background:transparent}
 #list.paper .ps-head{text-align:center;padding:10px 0 14px;border-bottom:2px solid var(--text);margin:0 0 26px}

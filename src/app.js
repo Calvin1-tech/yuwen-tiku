@@ -76,6 +76,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 function rich(s) {
   return esc(s)
     .replace(/\x01/g, '<u>').replace(/\x02/g, '</u>')
+    .replace(/\x04/g, '<u class="wavy">').replace(/\x05/g, '</u>')
     .replace(/\x03/g, '<span class="sep"></span>');
 }
 /* 题干自带的「1.」「3A.」编号与徽章重复，去掉 */
