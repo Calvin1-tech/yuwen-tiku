@@ -22,7 +22,7 @@ const BY_ID = new Map(ITEMS.map(q => [q.id, q]));
 /* ───────────────────────── 存储 ───────────────────────── */
 const STORE = 'yuwen.v2';
 const DEFAULT_STATE = () => ({
-  prefs: { view: 'all', type: -1, year: '', q: '', fs: 15, theme: 'auto', sort: 'year' },
+  prefs: { view: 'all', type: -1, year: '', q: '', fs: 15, theme: 'auto', sort: 'year', mode: 'cards' },
   mem: {},        // id -> {ef, iv, reps, due, last}
   flags: {},      // id -> {seen, done, wrong, star, note}
   drafts: {},     // id -> 作答文本
@@ -203,6 +203,82 @@ function cardHTML(q, opts) {
   '</article>';
 }
 
+/* ───────────────────────── 卷面（试卷排版）───────────── */
+const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四'];
+function paperHTML(list) {
+  const t = S.prefs.type >= 0 ? TYPES[S.prefs.type] : null;
+  const subTotal = list.reduce((n, q) => n + (q.asks.length || 1), 0);
+  const sum = list.reduce((n, q) => n + (parseFloat(q.score) || 0), 0);
+  const years = [...new Set(list.map(q => q.year).filter(Boolean))];
+  const onlyType = t && list.length && list.every(q => q.type === S.prefs.type);
+  const title = (years.length === 1 ? years[0] + ' 年 ' : '') +
+    (onlyType ? String(t.name).replace(/^\d{4}\s*/, '') : '语文试卷');
+  const head = '<div class="ps-head">' +
+    '<h2>' + esc(title) + '</h2>' +
+    '<div class="ps-sub">共 ' + subTotal + ' 小题' + (sum ? ' · 满分 ' + sum + ' 分' : '') + '</div>' +
+    '<div class="ps-fields"><span>姓名<i></i></span><span>班级<i></i></span><span>得分<i></i></span></div>' +
+    '</div>';
+
+  /* 按题型分节，保持出现顺序 */
+  const secs = [];
+  const idx = new Map();
+  list.forEach(q => {
+    if (!idx.has(q.type)) { idx.set(q.type, secs.length); secs.push({ type: q.type, items: [] }); }
+    secs[idx.get(q.type)].items.push(q);
+  });
+
+  let n = 1;
+  const body = secs.map((sec, si) => {
+    const tt = TYPES[sec.type] || { name: '其他' };
+    const secScore = sec.items.reduce((a, q) => a + (parseFloat(q.score) || 0), 0);
+    const secQs = sec.items.reduce((a, q) => a + (q.asks.length || 1), 0);
+    let h = '<section class="ps-sec">';
+    if (secs.length > 1) {
+      h += '<h3 class="ps-sec-h"><span>' + CN_NUM[si] + '、' + esc(tt.name) + '</span>' +
+        '<span class="ps-sec-score">（本题共 ' + secQs + ' 小题，' + secScore + ' 分）</span></h3>';
+    }
+    h += sec.items.map(q => {
+      const f = S.flags[q.id] || {};
+      const from = n;
+      const cnt = q.asks.length || 1;
+      const longMat = false;                     /* 卷面一律显示全文 */
+      const scoreTxt = q.score ? '<span class="p-score">（本题 ' + cnt + ' 小题，' + esc(q.score) + ' 分）</span>' : '';
+      let it = '<article class="q paper-q" data-id="' + q.id + '" tabindex="-1">';
+      if (q.material) {
+        it += '<div class="p-instr">' + (cnt > 1
+          ? '阅读下面的文字，完成 ' + from + '～' + (from + cnt - 1) + ' 题。'
+          : '阅读下面的材料，完成第 ' + from + ' 题。') + scoreTxt + '</div>';
+        it += '<div class="material"><p>' + rich(q.material).replace(/<br\s*\/?>\s*<br\s*\/?>/gi, '</p><p>') + '</p></div>';
+      }
+      it += '<div class="p-asks">' + (q.asks.length ? q.asks.map(a =>
+        '<div class="p-q"><span class="pnum">' + (n++) + '．</span><div class="ptx">' + rich(stripNo(a)) + '</div></div>').join('')
+        : '<div class="p-q"><span class="pnum">' + (n++) + '．</span><div class="ptx">（本题无题干）</div></div>') + '</div>';
+      it += '<div class="p-foot"><button class="btn link reveal" type="button">' + (f.seen ? '收起答案' : '对答案') + '</button>' +
+        (cnt > 1 ? '' : '') + '</div>';
+      const ansInner = (q.answer || q.analysis)
+        ? (q.answer ? '<h4>参考答案</h4><div class="ans">' + rich(q.answer) + '</div>' : '') +
+          (q.analysis ? '<div class="ana"><b style="color:var(--ans-line)">解析 </b>' + rich(stripAna(q.analysis)) + '</div>' : '')
+        : '<div class="ans" style="color:var(--text-3)">题库中这道题没有附带答案</div>';
+      it += '<div class="answer"' + (f.seen ? '' : ' hidden') + '>' + ansInner +
+        '<div class="actions">' +
+          '<button class="btn star' + (f.star ? ' on' : '') + '" type="button">' + (f.star ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+          '<button class="btn danger wrong' + (f.wrong ? ' on' : '') + '" type="button">' + (f.wrong ? '✗ 在错题本' : '✗ 记入错题') + '</button>' +
+          '<button class="btn note" type="button">✎ 笔记</button>' +
+          '<span class="grades"><span class="lbl">自评</span>' +
+            '<button class="grade g0" type="button" data-g="0">忘了</button>' +
+            '<button class="grade g1" type="button" data-g="1">勉强</button>' +
+            '<button class="grade g2" type="button" data-g="2">熟悉</button>' +
+          '</span>' +
+        '</div></div>';
+      it += '</article>';
+      return it;
+    }).join('');
+    return h + '</section>';
+  }).join('');
+
+  return head + body + '<div class="ps-end">— 卷 终 —</div>';
+}
+
 /* ───────────────────────── 渲染 ───────────────────────── */
 let visible = [];
 function showList() {
@@ -215,9 +291,15 @@ function showList() {
 function render() {
   showList();
   const list = $('#list');
+  list.classList.toggle('paper', S.prefs.mode === 'paper');
   visible = filtered();
   $('#summary').innerHTML = summaryHTML();
   syncChips();
+
+  if (S.prefs.mode === 'paper') {
+    list.innerHTML = visible.length ? paperHTML(visible) : '<div class="empty">' + emptyText() + '</div>';
+    return;
+  }
 
   if (!visible.length) {
     list.innerHTML = '<div class="empty">' + emptyText() + '</div>';
@@ -300,6 +382,13 @@ function reveal(card) {
   if (!ans) return;
   const f = flag(id);
   const wasSeen = !!f.seen;
+  const paperMode = card.classList.contains('paper-q');
+  if (paperMode && !ans.hidden) {                    /* 卷面里再点一次 = 收起 */
+    ans.hidden = true;
+    const b = card.querySelector('.reveal');
+    if (b) b.textContent = '对答案';
+    return;
+  }
   f.seen = 1;
   if (!wasSeen) touchDay(id);
   ans.hidden = false;
@@ -799,7 +888,8 @@ function init() {
     if (el) el.onclick = () => { S.prefs.view = S.prefs.view === k ? 'all' : k; save(); render(); };
   });
   $('#tab-stats').onclick = () => { hideStats(); renderStats(); };
-  $('#tab-practice').onclick = () => { hideStats(); render(); };
+  $('#tab-practice').onclick = () => { hideStats(); S.prefs.mode = 'cards'; save(); render(); };
+  $('#tab-paper').onclick = () => { hideStats(); S.prefs.mode = 'paper'; save(); render(); };
   $('#tab-exam').onclick = () => { hideStats(); openExamSetup(); };
   $('#btn-settings').onclick = openSettings;
 

@@ -1,5 +1,5 @@
 /* 语文刷题册 service worker：离线可用 + 后台更新 */
-const CACHE = 'yuwen-v2-2026-12-14d';
+const CACHE = 'yuwen-v2-2026-12-14e';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

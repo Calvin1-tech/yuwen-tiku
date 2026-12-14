@@ -10,6 +10,7 @@
   --bars:rgba(251,251,253,.82);
   --ease:cubic-bezier(.32,.72,0,1);
   --fs:15px; --mat-h:280px;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --radius:14px;
 }
 @media (prefers-color-scheme:dark){
@@ -303,4 +304,53 @@ table.tbl{width:100%; border-collapse:collapse; font-size:.82rem}
   .answer{background:#fafafa; border-left:2px solid #666; break-inside:avoid}
   body.hide-answers .answer{display:none !important}
   .yearhead{margin:12pt 0 6pt; break-after:avoid}
+}
+
+/* ───────────────────────── 卷面（试卷排版）────────────────── */
+#list.paper{max-width:780px;margin:0 auto;background:transparent}
+#list.paper .ps-head{text-align:center;padding:10px 0 14px;border-bottom:2px solid var(--text);margin:0 0 26px}
+#list.paper .ps-head h2{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:.06em;margin:0 0 8px;font-weight:700}
+#list.paper .ps-sub{font-size:.85rem;color:var(--text-2);letter-spacing:.02em}
+#list.paper .ps-fields{display:flex;gap:clamp(14px,4vw,34px);justify-content:center;margin-top:14px;font-size:.86rem;color:var(--text-2)}
+#list.paper .ps-fields span{display:inline-flex;align-items:flex-end;gap:6px;white-space:nowrap}
+#list.paper .ps-fields i{display:inline-block;width:clamp(54px,12vw,92px);height:1.1em;border-bottom:1px solid var(--text-3)}
+#list.paper .ps-sec{margin:0 0 36px}
+#list.paper .ps-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-family:var(--serif);font-size:1.02rem;font-weight:700;letter-spacing:.06em;
+  border-bottom:1px solid var(--line-2);padding-bottom:7px;margin:0 0 18px}
+#list.paper .ps-sec-score{font-family:var(--sans,inherit);font-size:.8rem;font-weight:400;color:var(--text-3);letter-spacing:0;white-space:nowrap}
+#list.paper .paper-q{background:none;border:0;border-radius:0;box-shadow:none;padding:0 0 22px;margin:0}
+#list.paper .paper-q:focus-visible{outline:none;box-shadow:none}
+#list.paper .p-instr{font-size:.85rem;color:var(--text-2);margin:0 0 9px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+#list.paper .p-score{color:var(--text-3)}
+#list.paper .material p{margin:0 0 .6em;text-indent:0}
+#list.paper .material p:last-child{margin-bottom:0}
+#list.paper .material{background:none;border:0;border-radius:0;padding:0;margin:0 0 16px;
+  font-family:var(--serif);font-size:1rem;line-height:1.95;text-align:justify;color:var(--text);max-height:none}
+#list.paper .material.clip{max-height:calc(1.95em * 4.4);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+#list.paper .p-asks{margin:0}
+#list.paper .p-q{display:flex;gap:.25em;margin:0 0 15px;font-family:var(--serif);
+  font-size:1rem;line-height:1.9;text-align:justify;color:var(--text)}
+#list.paper .pnum{flex:none;font-weight:700;min-width:1.4em}
+#list.paper .ptx{flex:1;min-width:0;white-space:pre-wrap}
+#list.paper .p-foot{text-align:right;margin:-6px 0 4px}
+#list.paper .btn.link{background:none;border:0;color:var(--accent);font-size:.82rem;padding:2px 4px;cursor:pointer;border-radius:6px}
+#list.paper .btn.link:hover{background:var(--accent-weak)}
+#list.paper .answer{background:var(--surface-2);border:0;border-left:2px solid var(--accent);
+  border-radius:0 8px 8px 0;padding:12px 14px;margin:6px 0 0;font-family:var(--sans,inherit);font-size:.92rem}
+#list.paper .answer h4{font-size:.82rem;color:var(--ans-line);letter-spacing:.04em;margin:0 0 6px}
+#list.paper .answer .actions{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#list.paper .ps-end{text-align:center;color:var(--text-3);font-size:.8rem;letter-spacing:.3em;margin:8px 0 30px}
+@media (max-width:560px){
+  #list.paper .ps-head{padding-top:0}
+  #list.paper .p-q{font-size:.97rem;line-height:1.85}
+  #list.paper .material{font-size:.97rem;line-height:1.85}
+  #list.paper .ps-fields{gap:12px;font-size:.8rem}
+}
+@media print{
+  #list.paper .p-foot, #list.paper .mat-toggle, #list.paper .ps-end{display:none}
+  #list.paper .ps-head{border-bottom-color:#000}
+  #list.paper .paper-q{page-break-inside:avoid}
+  #list.paper .answer{background:#f7f7f7}
 }

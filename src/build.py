@@ -20,7 +20,7 @@ def read(p):
 def main():
     data = json.loads(read(os.path.join(HERE, "data.json")))
     # 扩展题库：每份文件自带 type 与 items，items 里的题型序号必须等于当前 types 长度
-    for name in ("special_2027.json", "sim_2024.json"):
+    for name in ("special_2027.json", "sim_2024.json", "sim_2025.json"):
         path = os.path.join(HERE, name)
         if not os.path.exists(path):
             continue
